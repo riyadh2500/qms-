@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-12-16T12:52:03.424Z",
+  "sourceFile": {
+    "path": "PQSmartAccount_verification.sol",
+    "sha256": "56805D781C4ED7268504A3B18AC0E8C2F7A9C0B0E6997EBB7F97BB4C2957EAE0",
+    "sizeBytes": 5480,
+    "lines": 147
+  },
+  "compiler": {
+    "version": "0.8.26+commit.8a97fa7a",
+    "evmVersion": "shanghai",
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    }
+  },
+  "bytecode": {
+    "creationMatch": false,
+    "deployedMatch": false,
+    "creationLength": 4218,
+    "deployedLength": 3816
+  },
+  "abi": {
+    "match": true,
+    "entries": 20
+  },
+  "constructor": {
+    "found": true,
+    "parameters": [
+      {
+        "internalType": "address",
+        "name": "_owner",
+        "type": "address"
+      }
+    ]
+  },
+  "safety": {
+    "zeroAddressProtection": true,
+    "noLibraryPlaceholders": true,
+    "chainIdImmutable": true
+  },
+  "results": {
+    "sourceLoaded": true,
+    "compilationSuccess": true,
+    "bytecodeMatch": false,
+    "abiMatch": true,
+    "constructorValid": true,
+    "zeroAddressProtection": true,
+    "noLibraryPlaceholders": true,
+    "chainIdImmutable": true
+  },
+  "status": "FAIL"
+}

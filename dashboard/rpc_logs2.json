@@ -1,0 +1,1 @@
+{"jsonrpc":"2.0","method":"eth_getLogs","params":[{"address":"0x4B27678442acd1C273dbA99E250eFdc6FEEBdB10","fromBlock":"0x23c4f","toBlock":"latest"}],"id":2}

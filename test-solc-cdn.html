@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head><title>Test solc CDN</title></head>
+<body>
+<h2>Solidity Compiler Test (CDN)</h2>
+<pre id="output">Loading...</pre>
+<script>
+(async function() {
+  const output = document.getElementById('output');
+  try {
+    // Load wrapper
+    const wrapperResp = await fetch('https://cdn.jsdelivr.net/npm/solc@0.8.26/wrapper.js');
+    const wrapperCode = await wrapperResp.text();
+    eval(wrapperCode);
+    
+    // Load solc WASM
+    const solcResp = await fetch('https://binaries.soliditylang.org/wasm/soljson-v0.8.26+commit.8a97fa7a.js');
+    const solcCode = await solcResp.text();
+    const solcModule = new Function(solcCode + '; return Module;')();
+    const solc = wrapper(solcModule);
+    
+    output.textContent = 'Compiler loaded: ' + solc.version() + '\n\n';
+    
+    // Test compilation
+    const src = `// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+contract Test { uint public x = 42; }`;
+    
+    const input = JSON.stringify({
+      language: 'Solidity',
+      sources: { 'Test.sol': { content: src } },
+      settings: { outputSelection: { '*': { '*': ['abi','evm.bytecode'] } } }
+    });
+    
+    const result = JSON.parse(solc.compile(input));
+    if (result.errors) {
+      output.textContent += 'Errors:\n' + result.errors.map(e => e.message).join('\n') + '\n\n';
+    }
+    const contract = result.contracts?.['Test.sol']?.Test;
+    output.textContent += 'ABI: ' + JSON.stringify(contract.abi, null, 2) + '\n\n';
+    output.textContent += 'Bytecode length: ' + contract.evm.bytecode.object.length + ' chars\n';
+    output.textContent += 'SUCCESS!';
+  } catch (e) {
+    output.textContent = 'ERROR: ' + e.message + '\n' + e.stack;
+  }
+})();
+</script>
+</body>
+</html>

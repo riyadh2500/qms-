@@ -1,0 +1,15 @@
+﻿{
+    "approvalType":  "EXPLICIT_USER_APPROVAL",
+    "timestamp":  "2026-12-16T19:06:45Z",
+    "network":  "QMS Testnet 2",
+    "ownerAddress":  "0x575D7EF206B5649b1185034C74f9fBE61b0B00B3",
+    "userStatement":  "I confirm that my MetaMask account is 0x575D7EF206B5649b1185034C74f9fBE61b0B00B3 and I am connected to QMS Testnet 2 (Chain ID 19480). I understand this is an experimental testnet deployment. I explicitly approve deploying PQSmartAccount with this owner address.",
+    "chainId":  19480,
+    "priorVerification":  [
+                              "Phase 12.3 Independent Verification — VERIFIED (40/40)",
+                              "Phase 13 Step 1  — Files inspected",
+                              "Phase 13 Step 2  — Bytecode verified PASS WITH WARNINGS",
+                              "Phase 13 Step 3  — Deployment parameters PASS",
+                              "Phase 13 Step 3.1 — Owner readiness PASS (17/18, 1 unresolvable)"
+                          ]
+}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>QMS Finance – Quantum Hero</title>
+<meta name="claude:search" content="Cinematic 3D hero film for QMS Finance. Scattered quantum particles, data streams and binary fragments assemble into a glowing violet quantum computing core, then the QMS logo emerges, spins and settles centered. WebGL, about 18 seconds, click to replay.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{--void:#07031a}html,body{margin:0;height:100%;background:#07031a;overflow:hidden}canvas{display:block;width:100%;height:100%;margin:0;padding:0;border:0}</style>
+</head><body><canvas id="c"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+(()=>{
+const LOGO="data:image/png;base64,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",TAU=6.2832,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mx=(a,b,k)=>a+(b-a)*k,rn=()=>Math.random(),rs=()=>rn()*2-1;
+const cv=document.getElementById('c');let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance',alpha:true})}catch(e){return}
+R.setPixelRatio(Math.min(devicePixelRatio||1,3));R.setClearColor(0x07031a);
+// Add vignette overlay to balance brightness
+const vignetteShader = {
+  uniforms: {},
+  vertexShader: `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    uniform sampler2D tDiffuse;
+    varying vec2 vUv;
+    void main() {
+      vec4 color = texture2D(tDiffuse, vUv);
+      vec2 center = vUv - 0.5;
+      float vignette = 1.0 - dot(center, center) * 0.8;
+      gl_FragColor = vec4(color.rgb * vignette, color.a);
+    }
+  `
+};
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,1,.1,400);let comp,bloom;
+if(THREE.EffectComposer&&THREE.UnrealBloomPass){comp=new THREE.EffectComposer(R);comp.addPass(new THREE.RenderPass(S,cam));bloom=new THREE.UnrealBloomPass(new THREE.Vector2(256,256),0.6,.5,.7);comp.addPass(bloom)}
+const U={uT:{value:0},uP:{value:0},uR:{value:0},uF:{value:1},uPu:{value:0},uPx:{value:1}};
+function fit(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();comp&&comp.setSize(w,h);U.uPx.value=R.getPixelRatio()*h/900}
+addEventListener('resize',fit);fit();
+const mk=(w,f)=>{const c=document.createElement('canvas');c.width=c.height=w;f(c.getContext('2d'),w);return new THREE.CanvasTexture(c)};
+const glow=mk(128,(x,w)=>{const g=x.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(190,150,255,.55)');g.addColorStop(1,'rgba(90,40,200,0)');x.fillStyle=g;x.fillRect(0,0,w,w)});
+const ringT=mk(256,(x,w)=>{const g=x.createRadialGradient(w/2,w/2,w*.36,w/2,w/2,w/2);g.addColorStop(0,'rgba(150,100,255,0)');g.addColorStop(.7,'rgba(210,180,255,.9)');g.addColorStop(1,'rgba(120,60,255,0)');x.fillStyle=g;x.fillRect(0,0,w,w)});
+const glyph=ch=>mk(64,(x,w)=>{x.fillStyle='#fff';x.font='bold 44px monospace';x.textAlign='center';x.textBaseline='middle';x.fillText(ch,w/2,w/2+3)});
+const AD=THREE.AdditiveBlending;
+const spr=(t,c,s,o)=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:t,color:c,transparent:true,opacity:o,blending:AD,depthWrite:false}));m.scale.setScalar(s);return m};
+const sh=(v,f,d,u)=>new THREE.ShaderMaterial({vertexShader:v,fragmentShader:f,uniforms:u||U,defines:d||{},transparent:true,depthWrite:false,blending:AD});
+const am=c=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0,blending:AD,depthWrite:false});
+// nebula depth
+[[-30,12,-45,70,0x4c1d95,.35],[30,-10,-50,80,0x6d28d9,.3],[0,20,-60,90,0x3b0764,.4],[-40,-18,-30,60,0x5b21b6,.25],[38,16,-35,60,0x7c3aed,.22],[0,-25,-55,90,0x2e1065,.4]].forEach(([x,y,z,s,c,o])=>{const n=spr(glow,c,s,o);n.position.set(x,y,z);S.add(n)});
+// binary fragments
+const bin=[0,1].map(i=>{const n=420,a=new Float32Array(n*3);for(let j=0;j<n;j++)a.set([rs()*35,rs()*20,rs()*30],j*3);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));const p=new THREE.Points(g,new THREE.PointsMaterial({map:glyph(''+i),size:1.1,color:0xb79bff,transparent:true,opacity:.8,blending:AD,depthWrite:false}));S.add(p);return p});
+// data streams
+const NS=220,sp=new Float32Array(NS*6),sE=new Float32Array(NS*2),sS=new Float32Array(NS*2);
+for(let i=0;i<NS;i++){const x=rs()*45,y=rs()*24,z=rs()*35;sp.set([x,y,z,x,y,z],i*6);sE[i*2+1]=1;sS[i*2]=sS[i*2+1]=6+rn()*14}
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));sg.setAttribute('aE',new THREE.BufferAttribute(sE,1));sg.setAttribute('aSp',new THREE.BufferAttribute(sS,1));
+const streams=new THREE.LineSegments(sg,sh(`attribute float aE,aSp;uniform float uT;varying float vA;void main(){vec3 p=position;p.x=mod(p.x+uT*aSp+45.,90.)-45.-aE*(2.+aSp*.35);vA=1.-aE*.9;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,`uniform float uS;varying float vA;void main(){gl_FragColor=vec4(vec3(.55,.35,1.)*vA*1.3*uS,1.);}`,{},{uT:U.uT,uS:{value:1}}));streams.frustumCulled=false;S.add(streams);
+// core + circuits
+const core=new THREE.Group();S.add(core);
+const rot=(d,t)=>[d[0]*Math.cos(t)-d[1]*Math.sin(t),d[0]*Math.sin(t)+d[1]*Math.cos(t)],pp=(h,x,y,z)=>h==0?[x,y,z]:h==1?[x,z,y]:[z,y,x];
+const cp=[],cL=[],cO=[],segs=[];
+for(let k=0;k<84;k++){const a=k/84*TAU+rn()*.04,h=k%3,z=((k/3|0)%5-2)*.32,off=rn()*.6,d0=[Math.cos(a),Math.sin(a)],r0=2.5+rn()*1.2,n=4+(rn()*3|0);let p=[d0[0]*r0,d0[1]*r0];
+for(let i=0;i<n;i++){const j=i%2,d=j?rot(d0,(rn()<.5?1:-1)*.785):d0,len=j?.5+rn()*.8:1.2+rn()*2.6,q=[p[0]+d[0]*len,p[1]+d[1]*len],A=pp(h,p[0],p[1],z),B=pp(h,q[0],q[1],z);cp.push(...A,...B);cL.push(i/n,(i+1)/n);cO.push(off,off);segs.push([A,B]);p=q}}
+const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.Float32BufferAttribute(cp,3));cg.setAttribute('aL',new THREE.Float32BufferAttribute(cL,1));cg.setAttribute('aO',new THREE.Float32BufferAttribute(cO,1));
+const cvs=`attribute float aL,aO;uniform float uPx;varying float vL,vO;void main(){vL=aL;vO=aO;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+#ifdef PTS
+gl_PointSize=uPx*4.;
+#endif
+}`,cfs=`uniform float uT,uR,uF,uPu;varying float vL,vO;void main(){float h=clamp((uR-vO)*2.4,0.,1.2);if(vL>h)discard;float e=smoothstep(.12,0.,h-vL);float pu=pow(.5+.5*sin(vL*26.-uT*3.5+vO*30.),6.);float b=(.28+1.3*pu+1.6*e+uPu*1.5)*uF;
+#ifdef PTS
+if(length(gl_PointCoord-.5)>.5)discard;b*=1.6;
+#endif
+gl_FragColor=vec4(vec3(.52,.32,1.)*b,1.);}`;
+core.add(new THREE.LineSegments(cg,sh(cvs,cfs)),new THREE.Points(cg,sh(cvs,cfs,{PTS:1})));
+// assembling particles
+function tg(){const r=rn(),v=new THREE.Vector3();
+if(r<.28){const k=rn()*3|0,q=2.6+k*.9,a=rn()*TAU;v.set(Math.cos(a)*q,Math.sin(a)*q,0).applyEuler(new THREE.Euler(k*1.05+.3,k*.7,k*.5))}
+else if(r<.48){const x=rn()*3|0;v.setComponent(x,rs()*1.7);v.setComponent((x+1)%3,rn()<.5?1.7:-1.7);v.setComponent((x+2)%3,rn()<.5?1.7:-1.7)}
+else if(r<.88){const s=segs[rn()*segs.length|0],k=rn();v.set(mx(s[0][0],s[1][0],k),mx(s[0][1],s[1][1],k),mx(s[0][2],s[1][2],k))}
+else v.set(rs(),rs(),rs()).normalize().multiplyScalar(1.1+rn()*.1);return v}
+const N=9000,P=new Float32Array(N*3),T3=new Float32Array(N*3),R3=new Float32Array(N*3),D=new Float32Array(N*2);
+for(let i=0;i<N;i++){P.set([rs()*45,rs()*26,rs()*40-5],i*3);const t=tg();T3.set([t.x,t.y,t.z],i*3);R3.set([rs(),rs(),rs()],i*3);D[i*2]=rn();D[i*2+1]=rn()}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(P,3));pg.setAttribute('aTg',new THREE.BufferAttribute(T3,3));pg.setAttribute('aR',new THREE.BufferAttribute(R3,3));pg.setAttribute('aD',new THREE.BufferAttribute(D,2));
+const parts=new THREE.Points(pg,sh(`attribute vec3 aTg,aR;attribute vec2 aD;uniform float uT,uP,uPx,uPu,uF;varying vec3 vC;varying float vA;
+void main(){float e=clamp((uP-aD.x*.6)/.4,0.,1.);e=e*e*(3.-2.*e);
+vec3 ch=position+vec3(sin(uT*.35+position.y*.7),cos(uT*.31+position.z*.7),sin(uT*.27+position.x*.7))*2.2;
+float tr=sin(e*3.1416);vec3 p=mix(ch,aTg,e)+aR*tr*7.+aR*.05*sin(uT*2.+aD.y*30.)*e;
+vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
+gl_PointSize=min((.5+aD.y*1.3)*uPx*60./-mv.z*(1.+tr*.8+uPu*.8),48.);
+vC=mix(vec3(.42,.25,1.),vec3(.8,.58,1.),aD.y)*(.55+tr*1.4+e*.5+uPu*1.2)*uF;vA=.4+.6*aD.y;}`,
+`varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float a=pow(1.-d*2.,2.);gl_FragColor=vec4(vC*vA*a,a);}`));
+parts.frustumCulled=false;core.add(parts);
+const rings=[0,1,2].map(k=>{const m=new THREE.Mesh(new THREE.TorusGeometry(2.6+k*.9,.03,8,220),am(0x9b6bff));m.rotation.set(k*1.05+.3,k*.7,k*.5);core.add(m);return m});
+const cubes=[3.4,2.2].map(s=>{const l=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(s,s,s)),new THREE.LineBasicMaterial({color:0xb48cff,transparent:true,opacity:0,blending:AD,depthWrite:false}));core.add(l);return l});
+const ico=new THREE.Mesh(new THREE.IcosahedronGeometry(1.15,2),am(0xc4a3ff));ico.material.wireframe=true;core.add(ico);
+const heart=spr(glow,0x8b5cff,8,0);core.add(heart);
+const waves=[0,1].map(()=>{const s=spr(ringT,0xb99cff,1,0);S.add(s);return s}),flare=spr(glow,0xd9c8ff,10,0);S.add(flare);
+// the original logo, untouched, as a textured slab
+const tex=new THREE.TextureLoader().load(LOGO);tex.anisotropy=R.capabilities.getMaxAnisotropy();
+const fm=new THREE.MeshBasicMaterial({map:tex}),sd=new THREE.MeshBasicMaterial({color:0xb9a2ff});
+const logo=new THREE.Mesh(new THREE.BoxGeometry(1,1,.035),[sd,sd,sd,sd,fm,fm]);logo.visible=false;S.add(logo);
+let t0=performance.now();if(matchMedia('(prefers-reduced-motion:reduce)').matches)t0-=17000;cv.addEventListener('click',()=>{t0=performance.now()});
+(function frame(){requestAnimationFrame(frame);
+const T=(performance.now()-t0)/1000,pu=T>11.2?Math.exp(-(T-11.2)*2.2):0,ch=sm(9.6,11.2,T),cf=1-.85*sm(12.6,16,T),fin=sm(14,17,T);
+U.uT.value=T;U.uP.value=cl((T-3)/7.5);U.uR.value=sm(4.5,10.5,T)*1.6;U.uF.value=cf;U.uPu.value=pu+ch*.35;streams.material.uniforms.uS.value=1-sm(2.5,7.5,T);
+core.rotation.set(Math.sin(T*.1)*.15,T*.12,0);core.scale.setScalar(1+.4*sm(11.2,17,T));
+rings.forEach((m,k)=>{m.material.opacity=.8*sm(6+k*.7,8.5+k*.7,T)*cf});
+cubes.forEach((l,k)=>{l.material.opacity=.75*sm(7,9.5,T)*cf;if(k)l.rotation.set(T*.4,T*.5,0)});
+ico.material.opacity=.5*sm(8.5,11,T)*cf;ico.rotation.set(T*.3,T*.4,0);ico.scale.setScalar(1+.12*pu+.05*Math.sin(T*3));
+heart.material.opacity=(.15+.35*sm(8,11,T)+.5*pu+.2*ch)*cf;heart.scale.setScalar(5+2*pu+1.5*ch);
+waves.forEach((w,i)=>{const a=T-11.2-i*.7,on=a>0&&a<3;w.material.opacity=on?.9*Math.pow(1-a/3,1.6):0;w.scale.setScalar(2+Math.max(a,0)*14)});
+const ex=Math.max(T-12.2,0);flare.material.opacity=sm(11.6,12.2,T)*(.6*Math.exp(-ex*1.4)+.2*fin);flare.scale.setScalar(7+8*Math.exp(-ex));
+bin.forEach((p,i)=>{p.rotation.set(T*.01,T*(.02+i*.015),0);p.scale.setScalar(1-.7*sm(4,11,T));p.material.opacity=.8*(1-.8*sm(4,10,T))});
+const p=cl((T-12)/4.2),e=p*p*(3-2*p),ls=Math.max(3.4*(1-Math.pow(1-cl((T-12)/1.5),3)),.001);
+logo.visible=T>=12;logo.scale.set(ls,ls,ls);logo.rotation.set(.3*Math.sin(p*TAU)*(1-p),(1-e)*12.566,0);logo.position.z=Math.sin(p*3.1416)*1.4;
+let th=mx(-.9,.5,sm(0,11,T)),ph=mx(.35,.12,sm(0,11,T)),d=mx(34,15.5,sm(0,10.5,T));d=mx(d,11,sm(10.5,12,T));const k2=sm(12.5,16.2,T);d=mx(d,9.3,k2);th*=1-k2;ph*=1-k2;
+cam.position.set(d*Math.sin(th)*Math.cos(ph)+rs()*.3*pu,d*Math.sin(ph)+rs()*.3*pu,d*Math.cos(th)*Math.cos(ph));
+
+// Mouse interaction - subtle camera movement (reduced to prevent brightness issues)
+const canvas = R.domElement;
+const rect = canvas.getBoundingClientRect();
+if (window.mouseX !== undefined && window.mouseY !== undefined) {
+  const mx = (window.mouseX - rect.width / 2) / rect.width;
+  const my = (window.mouseY - rect.height / 2) / rect.height;
+  cam.position.x += mx * 1.2;
+  cam.position.y += my * 0.8;
+}
+
+cam.lookAt(0,0,0);
+if(bloom){bloom.strength=(.55+.9*pu+.3*ch)*(1-.5*fin);bloom.radius=.5;bloom.threshold=.75}
+comp?comp.render():R.render(S,cam)})();
+
+// Track mouse position
+window.mouseX = 0;
+window.mouseY = 0;
+cv.addEventListener('mousemove', (e) => {
+  const rect = cv.getBoundingClientRect();
+  window.mouseX = e.clientX - rect.left;
+  window.mouseY = e.clientY - rect.top;
+});
+
+console.log('✨ Mouse interaction enabled');
+})();
+</script></body></html>

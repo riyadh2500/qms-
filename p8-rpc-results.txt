@@ -1,0 +1,31 @@
+=== PRIMARY RPC: https://rpc.testnet.qms.finance ===
+eth_chainId: PASS 233ms "0x4c18"
+eth_blockNumber: PASS 71ms "0x1d6eb"
+eth_getBlockByNumber: PASS 76ms {"hash":"0xc83b5934aab741a768c3f2b1e56759a00afa47fcf08c394fc
+eth_getTransactionByHash: PASS 310ms null
+eth_getBalance: PASS 72ms "0x13fbe85edc900001"
+eth_gasPrice: PASS 72ms "0x5f5e10e"
+eth_estimateGas: PASS 71ms "0x52e9"
+eth_call: PASS 315ms "0x"
+
+=== BACKUP RPC: https://qms-testnet.drpc.org ===
+eth_chainId: PASS 145ms "0x4c18"
+eth_blockNumber: PASS 69ms "0x1d6eb"
+eth_getBlockByNumber: PASS 67ms {"hash":"0xc83b5934aab741a768c3f2b1e56759a00afa47fcf08c394fc
+eth_getTransactionByHash: PASS 298ms null
+eth_getBalance: PASS 69ms "0x13fbe85edc900001"
+eth_gasPrice: PASS 69ms "0x5f5e10e"
+eth_estimateGas: PASS 70ms "0x52e9"
+eth_call: PASS 320ms "0x"
+
+=== FALLBACK TEST (intentional primary failure sim) ===
+Using backup direct: PASS 67ms "0x1d6eb"
+
+=== BLOCKSCOUT API ===
+stats: PASS total_tx=3127388 total_blocks=120552 finalized=120553 avg_block_ms=9899.0
+blocks: PASS count=50 latest=120555 finality=unfinalized txs=22
+transactions: PASS count=50 status=ok method=approve created_contract=False
+
+=== DATA CONSISTENCY CHECK ===
+RPC block: 120555 | Blockscout latest: 120555 | Diff: 0 blocks
+Consistency: PASS (diff <= 5 blocks)

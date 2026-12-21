@@ -1,0 +1,98 @@
+{
+  "phase": "Phase 13 — Step 4",
+  "title": "Deployment Transaction Preparation & Broadcast",
+  "approvalTimestamp": "2026-12-16T19:06:45Z",
+  "network": "QMS Testnet 2",
+  "rpc": "https://rpc.testnet.qms.finance",
+  "explorer": "https://testnet.qmsscan.io",
+
+  "userApproval": {
+    "confirmed": true,
+    "ownerAddress": "0x575D7EF206B5649b1185034C74f9fBE61b0B00B3",
+    "chainId": 19480,
+    "statement": "I confirm that my MetaMask account is 0x575D7EF206B5649b1185034C74f9fBE61b0B00B3 and I am connected to QMS Testnet 2 (Chain ID 19480). I understand this is an experimental testnet deployment. I explicitly approve deploying PQSmartAccount with this owner address."
+  },
+
+  "freshRpcAtDeploymentTime": {
+    "eth_getTransactionCount": {
+      "request":  "params: [\"0x575D7EF206B5649b1185034C74f9fBE61b0B00B3\", \"pending\"]",
+      "response": "{\"id\":1,\"jsonrpc\":\"2.0\",\"result\":\"0x0\"}",
+      "nonce": 0
+    },
+    "eth_gasPrice": {
+      "response": "{\"id\":2,\"jsonrpc\":\"2.0\",\"result\":\"0x5f5e10e\"}",
+      "wei": "100000014",
+      "gwei": 0.100000014
+    },
+    "eth_blockNumber": {
+      "response": "{\"id\":3,\"jsonrpc\":\"2.0\",\"result\":\"0x225d4\"}",
+      "decimal": 140756
+    },
+    "eth_estimateGas": {
+      "note": "Run with ACTUAL owner address 0x575D...00B3 (not placeholder)",
+      "response": "{\"id\":4,\"jsonrpc\":\"2.0\",\"result\":\"0x78dbf\"}",
+      "hex": "0x78dbf",
+      "decimal": 495039
+    }
+  },
+
+  "abiEncoding": {
+    "owner": "0x575D7EF206B5649b1185034C74f9fBE61b0B00B3",
+    "encodedArgument": "000000000000000000000000575d7ef206b5649b1185034c74f9fbe61b0b00b3",
+    "tailVerified": true
+  },
+
+  "deploymentData": {
+    "bytecodeLength": 4218,
+    "constructorArgLength": 64,
+    "totalLength": 4282,
+    "totalBytes": 2140,
+    "prefix": "0x60a060405234801560...",
+    "suffix": "...000000000000000000000000575d7ef206b5649b1185034c74f9fbe61b0b00b3"
+  },
+
+  "transaction": {
+    "from":     "0x575D7EF206B5649b1185034C74f9fBE61b0B00B3",
+    "to":       null,
+    "nonce":    "0x0",
+    "gasPrice": "0x5f5e10e",
+    "gas":      "0xB549F",
+    "value":    "0x0",
+    "chainId":  "0x4C18",
+    "data":     "0x[CREATION_BYTECODE_4216][ENCODED_OWNER_64]",
+    "dataNote": "Full data hex in deployment-tx-data.txt"
+  },
+
+  "costEstimate": {
+    "gasEstimate":   495039,
+    "gasLimit":      742559,
+    "gasLimitHex":   "0xB549F",
+    "gasPriceWei":   "100000014",
+    "gasPriceGwei":  0.100000014,
+    "totalCostWei":  "74255910395826",
+    "totalCostQms":  0.000074256,
+    "walletBalance": "10.0 QMS",
+    "sufficient":    true
+  },
+
+  "deployment": {
+    "txHash":          null,
+    "contractAddress": null,
+    "blockNumber":     null,
+    "status":          "PENDING_METAMASK_BROADCAST",
+    "note":            "Transaction must be submitted through MetaMask in the browser. This environment cannot sign or broadcast transactions."
+  },
+
+  "postDeploymentChecks": {
+    "note": "To be completed after MetaMask confirms the transaction",
+    "checks": [
+      "eth_getCode at contract address (verify non-empty bytecode)",
+      "eth_call owner() selector (verify = 0x575D...00B3)",
+      "eth_call chainId() selector (verify = 19480)",
+      "eth_call nonce() selector (verify = 0)",
+      "Block explorer confirmation at https://testnet.qmsscan.io"
+    ]
+  },
+
+  "overallStatus": "READY_FOR_METAMASK_BROADCAST"
+}

@@ -1,0 +1,26 @@
+=== DATA ACCURACY SPOT CHECKS ===
+
+1. RPC eth_blockNumber: 120421
+2. Blockscout /api/v2/blocks latest: 120421
+3. Consistency: RPC=120421, Explorer=120421, diff=0 blocks
+   CONSISTENT (within 10 blocks)
+
+4. /api/v2/stats fields:
+   total_transactions: 3115540
+   total_blocks: 120371
+   average_block_time: 9384
+   finalized_block_number: 120419
+   total_addresses: 571061
+   gas_used_today: 33924049590
+   Total fields returned: 19
+   PASSED: stats endpoint returns 19 fields
+
+5. ERC-20 metadata check for 0xDd4D61DF875cc613E1372c78827a5F4C2741bf11
+   name: USD Coin
+   symbol: USDC
+   decimals: 6
+   type: ERC-20
+   total_supply: 10750000000000
+   PASSED: ERC-20 token metadata returned
+
+=== SPOT CHECKS COMPLETE ===

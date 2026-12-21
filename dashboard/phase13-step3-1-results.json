@@ -1,0 +1,167 @@
+{
+  "phase": "Phase 13 — Step 3.1",
+  "title": "Owner Address & Final Readiness Check",
+  "timestamp": "2024-12-16T00:00:00.000Z",
+  "network": "QMS Testnet 2",
+  "safetyMode": "READ-ONLY — no transactions broadcast, no private keys requested, no MetaMask triggered",
+
+  "ownerAddress": {
+    "supplied":        "0x575D7EF206B5649b1185034C74f9fBE61b0B00B3",
+    "lowercase":       "0x575d7ef206b5649b1185034c74f9fbe61b0b00b3",
+    "source":          "Explicitly provided by user in Phase 13 Step 3.1 prompt",
+    "validation": {
+      "startsWith0x":  true,
+      "length42":      true,
+      "hexCharsOnly":  true,
+      "nonZero":       true,
+      "eip55Checksum": "VALID — verified via viem.getAddress",
+      "formatValid":   true
+    },
+    "metamaskVerification": {
+      "status": "NOT_VERIFIED",
+      "note":   "MetaMask runs exclusively in the browser. This environment cannot read eth_accounts from a connected wallet. The user has asserted this address is their MetaMask account on QMS Testnet 2 (Chain ID 19480)."
+    }
+  },
+
+  "liveRpc": {
+    "endpoint": "https://rpc.testnet.qms.finance",
+    "method":   "curl --data-binary @file (ascii-encoded JSON bodies)",
+
+    "eth_chainId": {
+      "request":  "{\"jsonrpc\":\"2.0\",\"method\":\"eth_chainId\",\"params\":[],\"id\":1}",
+      "response": "{\"id\":1,\"jsonrpc\":\"2.0\",\"result\":\"0x4c18\"}",
+      "hex":      "0x4c18",
+      "decimal":  19480,
+      "expected": 19480,
+      "match":    true,
+      "status":   "VERIFIED"
+    },
+
+    "eth_gasPrice": {
+      "request":  "{\"jsonrpc\":\"2.0\",\"method\":\"eth_gasPrice\",\"params\":[],\"id\":2}",
+      "response": "{\"id\":2,\"jsonrpc\":\"2.0\",\"result\":\"0x5f5e10e\"}",
+      "hex":      "0x5f5e10e",
+      "wei":      "100000014",
+      "gwei":     0.100000014,
+      "status":   "VERIFIED"
+    },
+
+    "eth_getBalance": {
+      "request":  "{\"jsonrpc\":\"2.0\",\"method\":\"eth_getBalance\",\"params\":[\"0x575D7EF206B5649b1185034C74f9fBE61b0B00B3\",\"latest\"],\"id\":3}",
+      "response": "{\"id\":3,\"jsonrpc\":\"2.0\",\"result\":\"0x8ac7230489e80000\"}",
+      "hex":      "0x8ac7230489e80000",
+      "wei":      "10000000000000000000",
+      "qms":      10.0,
+      "status":   "VERIFIED"
+    },
+
+    "eth_getTransactionCount": {
+      "request":  "{\"jsonrpc\":\"2.0\",\"method\":\"eth_getTransactionCount\",\"params\":[\"0x575D7EF206B5649b1185034C74f9fBE61b0B00B3\",\"latest\"],\"id\":4}",
+      "response": "{\"id\":4,\"jsonrpc\":\"2.0\",\"result\":\"0x0\"}",
+      "hex":      "0x0",
+      "decimal":  0,
+      "note":     "Account has never sent a transaction. Deployment nonce will be 0.",
+      "status":   "VERIFIED"
+    }
+  },
+
+  "costCalculation": {
+    "gasEstimate":        494821,
+    "gasEstimateSource":  "eth_estimateGas result from Phase 13 Step 3 (0x78ce5)",
+    "safetyMarginPct":    50,
+    "gasLimit":           742232,
+    "gasLimitHex":        "0xB5358",
+    "gasPriceWei":        "100000014",
+    "gasPriceGwei":       0.100000014,
+    "totalCostWei":       "74223210391248",
+    "totalCostGwei":      74223.210391248,
+    "totalCostQms":       0.000074223,
+    "balanceQms":         10.0,
+    "recommendedMinQms":  0.001,
+    "balanceSufficient":  true,
+    "headroomMultiple":   "~134,728x over estimated cost",
+    "note":               "10 QMS balance vastly exceeds the ~0.0000742 QMS deployment cost"
+  },
+
+  "abiEncoding": {
+    "constructorInput":    "_owner (address)",
+    "ownerAddress":        "0x575D7EF206B5649b1185034C74f9fBE61b0B00B3",
+    "encodingScheme":      "Left-pad 20-byte address with 24 zero bytes → 32-byte ABI word",
+    "encodedHex":          "000000000000000000000000575d7ef206b5649b1185034c74f9fbe61b0b00b3",
+    "encodedLength":       64,
+    "encodedLengthOk":     true,
+    "zeroPadding":         "000000000000000000000000",
+    "zeroPaddingLength":   24,
+    "addressPortion":      "575d7ef206b5649b1185034c74f9fbe61b0b00b3",
+    "tailMatchVerified":   true,
+    "status":              "VERIFIED"
+  },
+
+  "deploymentData": {
+    "creationBytecodeLength": 4218,
+    "creationBytecodeBytes":  2108,
+    "constructorArgLength":   64,
+    "constructorArgBytes":    32,
+    "totalLength":            4282,
+    "totalBytes":             2140,
+    "prefix":                 "0x60a0604052...",
+    "suffix":                 "...000000000000000000000000575d7ef206b5649b1185034c74f9fbe61b0b00b3",
+    "tailMatchVerified":      true,
+    "status":                 "VERIFIED"
+  },
+
+  "transactionFields": {
+    "from":     "0x575D7EF206B5649b1185034C74f9fBE61b0B00B3",
+    "to":       null,
+    "data":     "0x[CREATION_BYTECODE_4216_HEX][ENCODED_OWNER_64_HEX]",
+    "gas":      "0xB5358",
+    "gasPrice": "0x5f5e10e",
+    "value":    "0x0",
+    "chainId":  "0x4C18",
+    "nonce":    "0x0",
+    "notes": {
+      "to":       "null = contract creation",
+      "value":    "0 — no QMS sent with deployment",
+      "nonce":    "0x0 confirmed by eth_getTransactionCount",
+      "gasPrice": "live value from eth_gasPrice at time of verification",
+      "gas":      "494821 base × 1.5 = 742232 (0xB5358)"
+    }
+  },
+
+  "checks": {
+    "addressFormat":           { "result": true,  "status": "PASS" },
+    "addressNonZero":          { "result": true,  "status": "PASS" },
+    "eip55Checksum":           { "result": true,  "status": "PASS" },
+    "chainIdVerified":         { "result": true,  "status": "PASS" },
+    "balanceFetched":          { "result": true,  "status": "PASS" },
+    "balanceSufficient":       { "result": true,  "status": "PASS" },
+    "nonceFetched":            { "result": true,  "status": "PASS" },
+    "gasPriceFetched":         { "result": true,  "status": "PASS" },
+    "constructorEncodingOk":   { "result": true,  "status": "PASS" },
+    "deploymentDataStructure": { "result": true,  "status": "PASS" },
+    "txFieldsComplete":        { "result": true,  "status": "PASS" },
+    "noTxBroadcast":           { "result": true,  "status": "PASS" },
+    "noPrivateKeyRequested":   { "result": true,  "status": "PASS" },
+    "metamaskOwnershipVerified": {
+      "result": false,
+      "status": "NOT_VERIFIABLE",
+      "note":   "Cannot call eth_accounts from this environment. MetaMask ownership not independently verified."
+    }
+  },
+
+  "unresolvedChecks": [
+    {
+      "id":     "METAMASK_OWNERSHIP",
+      "check":  "Confirm supplied address matches MetaMask connected account",
+      "reason": "MetaMask runs in the browser only. eth_accounts cannot be queried from this server-side environment.",
+      "action": "User must visually confirm that 0x575D7EF206B5649b1185034C74f9fBE61b0B00B3 is the account shown in MetaMask, connected to QMS Testnet 2 (Chain ID 19480).",
+      "blocking": false
+    }
+  ],
+
+  "overallStatus": "PASS_WITH_ONE_UNRESOLVABLE_CHECK",
+  "deploymentBlocked": false,
+  "deploymentBlockReason": null,
+  "readyForDeployment": true,
+  "awaitingExplicitUserApproval": true
+}

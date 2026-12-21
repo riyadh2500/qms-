@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;background:#e3efe8;overflow:hidden}
+.mission{position:relative;background:#e3efe8;height:100vh;color:#0a0f0d}
+.m-wrap{position:relative;height:100%;width:clamp(880px,70.5vw,1560px);margin:0 auto}
+.mission .lab{position:absolute;left:.7%;top:10.2vh;font-family:'JetBrains Mono',monospace;font-size:clamp(10.5px,.75vw,16px);letter-spacing:.015em;text-transform:uppercase;font-weight:500}
+.m-h2{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font-size:clamp(34px,3.15vw,76px);line-height:1.066;letter-spacing:-.03em;color:#05090a;white-space:nowrap}
+.m-links{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.m-links path{fill:none;stroke:#3b4541;stroke-width:1;stroke-dasharray:3.2 3.6;opacity:.85}
+.node{--nf:clamp(9px,.46vw,13px);--rs:clamp(30px,2.15vw,56px);position:absolute;width:0;height:0;font-family:'JetBrains Mono',monospace;font-size:var(--nf);text-transform:uppercase;color:#0a0f0d;opacity:1}
+.node .ret{position:absolute;left:calc(var(--rs)/-2);top:calc(var(--rs)*-.568);width:var(--rs);height:calc(var(--rs)*1.136);overflow:visible;color:#0a0f0d}
+.node .ret .pc{fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+.node .ret .cd{fill:currentColor;transform-origin:22px 25px}
+.node .tag{position:absolute;left:calc(var(--rs)*.68);top:-.98em;background:#0a0f0d;color:#f3fff9;padding:.43em .62em;line-height:1;white-space:nowrap;font-weight:600;letter-spacing:.035em}
+.node ul{position:absolute;left:calc(var(--rs)*.68);top:calc(var(--rs)*.56);list-style:none;white-space:nowrap;line-height:1.98;font-weight:600;letter-spacing:.03em}
+.node li{opacity:1;display:flex;align-items:center;gap:.65em}
+.node li::before{content:"<";font-weight:500}
+.node li::after{content:">";font-weight:500}
+.node li span{display:block;min-width:.5em}
+#n1 .tag{background:#2a302d}
+</style>
+</head>
+<body>
+<section class="mission" id="mission">
+  <div class="m-wrap" id="mWrap">
+    <span class="lab">Our mission</span>
+    <h2 class="m-h2"><span>Build the quantum-resistant</span><br><span>infrastructure for tomorrow's</span><br><span>decentralized economy.</span></h2>
+
+    <svg class="m-links" id="mLinks">
+      <path id="l0" d="M600 200 L200 400"/>
+      <path id="l1" d="M200 400 L500 550"/>
+      <path id="l2" d="M500 550 L600 200"/>
+    </svg>
+
+    <div class="node" id="n0" style="left:76.6%;top:calc(50% - 33.9vh)">
+      <svg class="ret" viewBox="0 0 44 50">
+        <path class="pc" d="M18 6 22 3 26 6"/>
+        <path class="pc" d="M18 44 22 47 26 44"/>
+        <path class="pc" d="M9.5 11 3 15V21.3"/>
+        <path class="pc" d="M3 30.4V35.8L9 40"/>
+        <path class="pc" d="M34.5 11 41 15V21.3"/>
+        <path class="pc" d="M41 30.4V35.8L35 40"/>
+        <path class="cd" d="M22 21.6 24.9 23.3V26.7L22 28.4 19.1 26.7V23.3Z"/>
+      </svg>
+      <span class="tag">QUANTUM SECURITY</span>
+      <ul>
+        <li><span>POST-QUANTUM CRYPTOGRAPHY</span></li>
+        <li><span>LATTICE-BASED PROTOCOLS</span></li>
+        <li><span>QUANTUM-RESISTANT ALGORITHMS</span></li>
+        <li><span>SECURITY TIMELINES</span></li>
+        <li><span>FUTURE-PROOF ARCHITECTURE</span></li>
+      </ul>
+    </div>
+    <div class="node" id="n1" style="left:10.9%;top:calc(50% + 15.5vh)">
+      <svg class="ret" viewBox="0 0 44 50">
+        <path class="pc" d="M18 6 22 3 26 6"/>
+        <path class="pc" d="M18 44 22 47 26 44"/>
+        <path class="pc" d="M9.5 11 3 15V21.3"/>
+        <path class="pc" d="M3 30.4V35.8L9 40"/>
+        <path class="pc" d="M34.5 11 41 15V21.3"/>
+        <path class="pc" d="M41 30.4V35.8L35 40"/>
+        <path class="cd" d="M22 21.6 24.9 23.3V26.7L22 28.4 19.1 26.7V23.3Z"/>
+      </svg>
+      <span class="tag">DECENTRALIZED VALIDATION</span>
+      <ul>
+        <li><span>PROOF-OF-USEFUL-WORK</span></li>
+        <li><span>DISTRIBUTED CONSENSUS</span></li>
+        <li><span>NETWORK RESILIENCE</span></li>
+        <li><span>VALIDATOR STANDARDS</span></li>
+        <li><span>SCALABLE VALIDATION</span></li>
+      </ul>
+    </div>
+    <div class="node" id="n2" style="left:60.2%;top:calc(50% + 31.9vh)">
+      <svg class="ret" viewBox="0 0 44 50">
+        <path class="pc" d="M18 6 22 3 26 6"/>
+        <path class="pc" d="M18 44 22 47 26 44"/>
+        <path class="pc" d="M9.5 11 3 15V21.3"/>
+        <path class="pc" d="M3 30.4V35.8L9 40"/>
+        <path class="pc" d="M34.5 11 41 15V21.3"/>
+        <path class="pc" d="M41 30.4V35.8L35 40"/>
+        <path class="cd" d="M22 21.6 24.9 23.3V26.7L22 28.4 19.1 26.7V23.3Z"/>
+      </svg>
+      <span class="tag">LAYER-1 BLOCKCHAIN</span>
+      <ul>
+        <li><span>CORE PROTOCOL DEVELOPMENT</span></li>
+        <li><span>CROSS-CHAIN COMPATIBILITY</span></li>
+        <li><span>ASSET SECURITY</span></li>
+        <li><span>PERFORMANCE OPTIMIZATION</span></li>
+        <li><span>GLOBAL DISTRIBUTION</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</body>
+</html>

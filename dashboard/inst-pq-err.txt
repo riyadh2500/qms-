@@ -1,0 +1,15 @@
+npm warn cleanup Failed to remove some directories [
+npm warn cleanup   [
+npm warn cleanup     'C:\\Users\\AJmul\\Desktop\\q\\dashboard\\node_modules\\@noble\\post-quantum',
+npm warn cleanup     [Error: EPERM: operation not permitted, rmdir 'C:\Users\AJmul\Desktop\q\dashboard\node_modules\@noble\post-quantum\node_modules'] {
+npm warn cleanup       errno: -4048,
+npm warn cleanup       code: 'EPERM',
+npm warn cleanup       syscall: 'rmdir',
+npm warn cleanup       path: 'C:\\Users\\AJmul\\Desktop\\q\\dashboard\\node_modules\\@noble\\post-quantum\\node_modules'
+npm warn cleanup     }
+npm warn cleanup   ]
+npm warn cleanup ]
+npm error code UNABLE_TO_VERIFY_LEAF_SIGNATURE
+npm error errno UNABLE_TO_VERIFY_LEAF_SIGNATURE
+npm error request to https://registry.npmjs.org/@noble/hashes/-/hashes-1.8.2.tgz failed, reason: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca
+npm error A complete log of this run can be found in: C:\Users\AJmul\AppData\Local\npm-cache\_logs\2026-12-13T16_54_39_032Z-debug-0.log
