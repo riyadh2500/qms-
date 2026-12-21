@@ -265,14 +265,8 @@ export default function Sidebar({ activeView, onNavigate }: SidebarProps) {
     <aside className="w-56 h-screen overflow-y-auto bg-[#0d0d0f] border-r border-[#1f1f24] flex flex-col px-3 py-5 shrink-0">
       {/* Logo */}
       <div className="flex items-center gap-2.5 px-3 mb-7">
-        <div className="w-7 h-7 flex items-center justify-center shrink-0">
-          {/* Hexagon/Diamond icon matching the image */}
-          <svg className="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M16 4L6 10V22L16 28L26 22V10L16 4Z" fill="white" fillOpacity="0.95"/>
-            <path d="M16 4L6 10L16 16L26 10L16 4Z" fill="white"/>
-            <path d="M6 22L16 28L26 22L16 16L6 22Z" fill="white" fillOpacity="0.85"/>
-            <circle cx="16" cy="16" r="3" fill="#0d0d0f"/>
-          </svg>
+        <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center shrink-0">
+          <span className="text-white font-black text-sm">Q</span>
         </div>
         <div className="flex items-baseline gap-1">
           <span className="text-white font-semibold text-[17px] tracking-tight">QMS</span>

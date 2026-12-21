@@ -408,36 +408,9 @@ export default function TokenOverview() {
                       bg-gradient-to-br from-purple-950/30 via-[#0d0d0f] to-[#0d0d0f]
                       border border-purple-900/30 rounded-3xl p-10">
         <div className="relative">
-          {/* QMS Hexagon Logo */}
-          <div className="w-20 h-20 flex items-center justify-center">
-            <svg width="80" height="80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" style={{ stopColor: '#a855f7', stopOpacity: 1 }} />
-                  <stop offset="100%" style={{ stopColor: '#ec4899', stopOpacity: 1 }} />
-                </linearGradient>
-                <filter id="glow">
-                  <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
-                  <feMerge>
-                    <feMergeNode in="coloredBlur"/>
-                    <feMergeNode in="SourceGraphic"/>
-                  </feMerge>
-                </filter>
-              </defs>
-              <path d="M50 10 L80 30 L80 70 L50 90 L20 70 L20 30 Z" 
-                    fill="url(#hexGrad)" 
-                    stroke="url(#hexGrad)" 
-                    strokeWidth="2"
-                    filter="url(#glow)" />
-              <text x="50" y="62" 
-                    fontFamily="Arial, sans-serif" 
-                    fontSize="42" 
-                    fontWeight="bold" 
-                    fill="white" 
-                    textAnchor="middle">
-                Q
-              </text>
-            </svg>
+          <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-purple-600 via-purple-700 to-pink-600
+                          flex items-center justify-center shadow-2xl shadow-purple-900/60">
+            <span className="text-white font-black text-3xl">Q</span>
           </div>
           <span className="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 rounded-full
                            border-2 border-[#0d0d0f] animate-pulse" />
