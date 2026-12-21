@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Serve Next.js dashboard under /app route
-  basePath: '/app',
+  // No basePath - dashboard will be at root
+  // Routing handled by vercel.json
   
   webpack: (config) => {
     // noble/post-quantum uses .js extensions for ESM
