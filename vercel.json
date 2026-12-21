@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "dashboard/package.json",
+      "use": "@vercel/next",
+      "config": {
+        "rootDirectory": "dashboard"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/dashboard(.*)",
+      "dest": "/dashboard/$1"
+    },
+    {
+      "src": "/(.*\\.(html|css|js|png|jpg|jpeg|gif|svg|ico|mp4|webm|woff|woff2|ttf|eot))",
+      "dest": "/$1"
+    },
+    {
+      "src": "/",
+      "dest": "/index.html"
+    },
+    {
+      "src": "/mission",
+      "dest": "/mission.html"
+    },
+    {
+      "src": "/quantum-hero",
+      "dest": "/quantum-hero.html"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/dashboard/:path*",
+      "destination": "/dashboard/:path*"
+    }
+  ]
+}
