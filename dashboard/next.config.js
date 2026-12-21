@@ -1,7 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Serve Next.js dashboard under /app route
+  basePath: '/app',
+  
   webpack: (config) => {
-    // noble/post-quantum uses .js extensions for ESM — tell webpack to handle them
+    // noble/post-quantum uses .js extensions for ESM
     config.resolve.extensionAlias = {
       ".js": [".js", ".ts", ".tsx"],
     };
