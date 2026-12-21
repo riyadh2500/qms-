@@ -1,8 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Dashboard runs under /dashboard path
-  basePath: '/dashboard',
-  
   webpack: (config) => {
     // noble/post-quantum uses .js extensions for ESM — tell webpack to handle them
     config.resolve.extensionAlias = {
